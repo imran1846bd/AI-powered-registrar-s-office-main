@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142c3b">
+  <title>UniRegAI · Office of the Registrar</title>
+  <link rel="stylesheet" href="/static/styles.css?v=11">
+</head>
+<body>
+  <header class="institutional-masthead"><a href="/" class="institutional-brand"><span class="university-crest" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m4 10 12-6 12 6-12 6-12-6Zm5 4v7c5 3 9 3 14 0v-7M5 27h22M16 16v9"/></svg></span><span><strong>UniRegAI</strong><small>OFFICE OF THE REGISTRAR</small></span></a><span class="masthead-caption">University Academic Services</span></header>
+  <aside id="sidebar" class="sidebar" hidden>
+    <a class="brand" href="#overview" aria-label="UniRegAI home"><span class="brand-mark">U<span>✦</span></span><div><div class="brand-name">UniRegAI<span class="brand-dot">.</span></div><div class="brand-sub">OFFICE OF THE REGISTRAR</div></div></a>
+    <div class="nav-label">YOUR WORKSPACE</div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-item selected" href="#overview" data-nav="overview"><span data-icon="overview"></span><span>Overview</span><span class="nav-arrow">↗</span></a>
+      <a class="nav-item" href="#schedule" data-nav="schedule"><span data-icon="calendar"></span><span id="nav-courses">My courses</span></a>
+      <a class="nav-item" href="#degree" data-nav="degree"><span data-icon="degree"></span><span id="nav-progress">Academic progress</span></a>
+      <a class="nav-item" href="#profile" data-nav="profile"><span data-icon="records"></span><span id="nav-records">Student records</span></a>
+      <a id="analytics-nav" class="nav-item" href="#academic-analytics" data-nav="academic-analytics" hidden><span data-icon="overview"></span><span>Academic reports</span></a>
+      <a class="nav-item" href="#agent-network" data-nav="agent-network"><span data-icon="network"></span><span>Agent network</span><span class="nav-count">5</span></a>
+    </nav>
+    <div class="sidebar-note"><span class="note-star">✦</span><h3>Academic services.<br>Personal assistance.</h3><p>Support for academic records, enrollment, and university policies.</p><button class="sidebar-ask" data-chat-toggle>Registrar assistant <span>↗</span></button></div>
+    <div class="sidebar-bottom"><span class="privacy-dot"></span><div>University demo workspace<small>Fictional people. Real possibilities.</small></div></div>
+  </aside>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="mobile-brand" href="#overview"><span class="brand-mark">U<span>✦</span></span><strong>UniRegAI.</strong></a>
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="workspace-label">Overview</strong></div>
+      <div id="session" class="session" hidden>
+        <span class="workspace-indicator"><i></i> Campus workspace</span>
+        <button class="icon-btn refresh-btn" id="refresh" title="Refresh dashboard" aria-label="Refresh dashboard"><span data-icon="refresh"></span></button>
+        <div class="who"><span id="session-avatar" class="avatar"></span><div><strong id="session-name"></strong><span id="session-role"></span></div></div>
+        <button id="logout" class="icon-btn" title="Switch account" aria-label="Switch account"><span data-icon="logout"></span></button>
+      </div>
+    </header>
+
+    <main>
+      <section id="login" class="login login-screen" hidden>
+        <div class="login-story"><div class="academic-wordmark">OFFICE OF THE REGISTRAR</div><span class="eyebrow">UNIVERSITY ACADEMIC SERVICES</span><h1>Your academic record.<br><em>Your university journey.</em></h1><p>Access essential academic services through one university portal.</p><ul class="academic-services"><li><span data-icon="records"></span><div><strong>Academic records</strong><small>Grades, transcripts, and student information</small></div></li><li><span data-icon="calendar"></span><div><strong>Registration &amp; enrollment</strong><small>Course schedules and enrollment services</small></div></li><li><span data-icon="degree"></span><div><strong>Degree planning</strong><small>Program requirements and graduation progress</small></div></li></ul><div class="login-story-footer">Serving students, faculty, and university staff.</div></div>
+        <div class="login-form-panel"><div class="login-form-top"><span class="login-lock" data-icon="shield"></span><span>UNIVERSITY ACCOUNT ACCESS</span></div><h2>Sign in to the portal</h2><p class="login-form-sub">Enter your university ID and password to continue.</p>
+          <form id="login-form" class="credential-form">
+            <label for="login-username">Username / University ID</label><div class="login-input"><span data-icon="records"></span><input id="login-username" name="username" autocomplete="username" placeholder="Enter your university ID" required maxlength="100" autocapitalize="off" spellcheck="false"></div>
+            <label for="login-password">Password</label><div class="login-input"><span data-icon="shield"></span><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required maxlength="256"><button id="toggle-password" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button></div>
+            <p id="login-error" class="login-error" role="alert" hidden></p><button id="login-submit" class="login-submit" type="submit"><span>Sign in</span><span>↗</span></button>
+          </form><div class="login-help"><span data-icon="shield"></span><p>Your account determines access to student, faculty, or staff services.</p></div><div class="login-demo-note"><strong>Academic services demonstration</strong><p>Use your assigned account from the credentials file. This local project uses fictional university records.</p></div>
+        </div>
+      </section>
+
+      <section id="app" class="layout" hidden>
+        <div class="dashboard-column"><div id="dashboard" class="dashboard" aria-live="polite"></div>
+          <section id="agent-network" class="network-section">
+            <div class="section-heading"><div><span class="eyebrow">WORKING TOGETHER, FOR YOU</span><h2>One assistant. Five specialists.</h2></div><span class="network-caption">Your request finds the right expertise.</span></div>
+            <nav class="arch" aria-label="Live agent activity">
+              <span class="arch-node coordinator-node" data-node="coordinator"><span class="agent-orb">✦</span><strong>Coordinator</strong><small>Understands & connects</small></span>
+              <span class="arch-node agent-records" data-node="records"><span class="agent-orb" data-icon="records"></span><strong>Student Records</strong><small>Grades, GPA & transcripts</small></span>
+              <span class="arch-node agent-scheduling" data-node="scheduling"><span class="agent-orb" data-icon="calendar"></span><strong>Course & Scheduling</strong><small>Your courses, organized</small></span>
+              <span class="arch-node agent-registration" data-node="registration"><span class="agent-orb" data-icon="check"></span><strong>Registration</strong><small>Enroll, validate & manage</small></span>
+              <span class="arch-node agent-planning" data-node="planning"><span class="agent-orb" data-icon="degree"></span><strong>Academic Planning</strong><small>A clearer path to graduation</small></span>
+              <span class="arch-node agent-compliance" data-node="compliance"><span class="agent-orb" data-icon="shield"></span><strong>Policy & Compliance</strong><small>Answers you can trace</small></span>
+              <span class="arch-node system-node" data-node="tools">Permission-checked tools</span><span class="arch-node system-node" data-node="data">Student data</span><span class="arch-node system-node" data-node="knowledge">Policy knowledge</span><span class="arch-node system-node" data-node="external">Connected services</span>
+            </nav>
+          </section>
+          <footer class="page-footer"><span>UniRegAI <b>✦</b> Office of the Registrar.</span><span>Academic services · Local demonstration</span></footer>
+        </div>
+        <aside id="assistant-panel" class="chat" aria-label="Registrar assistant chat" hidden>
+          <header class="chat-head">
+            <div class="chat-brand"><span class="assistant-orb">✦</span><div><h2>UniRegAI <span>Assistant</span></h2><p>Your academic services companion</p></div></div>
+            <div class="chat-head-actions"><button id="new-chat" class="chat-head-button" type="button" title="Start a new conversation"><span aria-hidden="true">＋</span> New chat</button><button class="chat-close" type="button" data-chat-toggle aria-label="Back to dashboard">×</button></div>
+          </header>
+          <div id="messages" class="messages" role="log" aria-live="polite">
+            <div id="chat-welcome" class="chat-welcome"><div class="welcome-mark" aria-hidden="true">✦</div><span class="chat-kicker">YOUR REGISTRAR ASSISTANT</span><h1>How can I help you today?</h1><p>Ask about your courses, academic records, registration, or university policies.</p><div id="suggestions" class="suggestions" aria-label="Suggested questions"></div></div>
+          </div>
+          <div class="composer-area"><form id="chat-form" class="chat-form"><label for="chat-input" class="visually-hidden">Message UniRegAI</label><textarea id="chat-input" rows="1" maxlength="2000" placeholder="Ask anything about your academics" required></textarea><div class="composer-bottom"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><button class="send-button" type="submit" aria-label="Send message"><span aria-hidden="true">↑</span></button></div></form><div class="chat-disclaimer">AI responses can be inaccurate. Check important information with the Registrar’s Office.</div><span id="planner-mode" class="visually-hidden"></span></div>
+        </aside>
+      </section>
+    </main>
+    <button id="assistant-launcher" class="assistant-launcher" data-chat-toggle hidden><span>✦</span> Ask UniRegAI <span class="launcher-arrow">↗</span></button>
+  </div>
+  <script src="/static/app.js?v=11"></script>
+</body>
+</html>
